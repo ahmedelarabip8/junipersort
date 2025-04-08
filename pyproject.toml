@@ -1,0 +1,11 @@
+[project]
+name = "junipersort"
+version = "0.1.0"
+description = "Ordena, agrupa y recorta listas de diccionarios"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["ordenar", "agrupar", "diccionarios", "filas", "datos"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
