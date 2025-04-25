@@ -1,0 +1,11 @@
+# junipersort
+
+Ordena, agrupa y recorta listas de diccionarios.
+
+## Uso
+
+```python
+from ordenar import por_clave
+
+por_clave([{"n": 2}, {"n": 1}], "n")  # [{"n": 1}, {"n": 2}]
+```
