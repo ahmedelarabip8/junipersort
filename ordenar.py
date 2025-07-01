@@ -4,3 +4,8 @@ def por_clave(filas, clave, inverso=False):
     ausentes = [f for f in filas if clave not in f]
     ordenadas = sorted(presentes, key=lambda f: f[clave], reverse=inverso)
     return ordenadas + ausentes
+
+
+def por_claves(filas, claves):
+    """Ordena por varias claves; la primera es la que mas manda."""
+    return sorted(filas, key=lambda f: tuple(f[c] for c in claves))
