@@ -1,4 +1,4 @@
-from ordenar import por_clave
+from ordenar import por_clave, por_claves
 
 
 def test_por_clave_ordena():
@@ -13,3 +13,13 @@ def test_por_clave_al_reves():
 def test_por_clave_deja_al_final_lo_que_no_la_tiene():
     filas = por_clave([{"otra": 1}, {"n": 2}], "n")
     assert filas[-1] == {"otra": 1}
+
+
+def test_por_claves_desempata_con_la_segunda():
+    filas = [{"a": 1, "b": 2}, {"a": 1, "b": 1}]
+    assert por_claves(filas, ["a", "b"])[0]["b"] == 1
+
+
+def test_por_claves_da_prioridad_a_la_primera():
+    filas = [{"a": 2, "b": 1}, {"a": 1, "b": 9}]
+    assert por_claves(filas, ["a", "b"])[0]["a"] == 1
