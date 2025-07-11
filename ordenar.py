@@ -8,4 +8,7 @@ def por_clave(filas, clave, inverso=False):
 
 def por_claves(filas, claves):
     """Ordena por varias claves; la primera es la que mas manda."""
+    for c in claves:
+        if any(c not in f for f in filas):
+            raise KeyError("todas las filas necesitan %r" % c)
     return sorted(filas, key=lambda f: tuple(f[c] for c in claves))
