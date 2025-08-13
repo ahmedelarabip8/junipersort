@@ -1,3 +1,5 @@
+import pytest
+
 from ordenar import por_clave, por_claves
 
 
@@ -23,3 +25,8 @@ def test_por_claves_desempata_con_la_segunda():
 def test_por_claves_da_prioridad_a_la_primera():
     filas = [{"a": 2, "b": 1}, {"a": 1, "b": 9}]
     assert por_claves(filas, ["a", "b"])[0]["a"] == 1
+
+
+def test_por_claves_se_queja_si_falta_la_clave():
+    with pytest.raises(KeyError):
+        por_claves([{"a": 1}], ["b"])
