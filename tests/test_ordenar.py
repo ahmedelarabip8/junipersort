@@ -1,6 +1,6 @@
 import pytest
 
-from ordenar import por_clave, por_claves
+from ordenar import agrupa, por_clave, por_claves
 
 
 def test_por_clave_ordena():
@@ -30,3 +30,12 @@ def test_por_claves_da_prioridad_a_la_primera():
 def test_por_claves_se_queja_si_falta_la_clave():
     with pytest.raises(KeyError):
         por_claves([{"a": 1}], ["b"])
+
+
+def test_agrupa_junta_lo_que_repite():
+    grupos = agrupa([{"t": "a"}, {"t": "b"}, {"t": "a"}], "t")
+    assert len(grupos["a"]) == 2 and len(grupos["b"]) == 1
+
+
+def test_agrupa_mete_en_none_lo_que_no_la_tiene():
+    assert list(agrupa([{"otra": 1}], "t")) == [None]
