@@ -12,3 +12,11 @@ def por_claves(filas, claves):
         if any(c not in f for f in filas):
             raise KeyError("todas las filas necesitan %r" % c)
     return sorted(filas, key=lambda f: tuple(f[c] for c in claves))
+
+
+def agrupa(filas, clave):
+    """Reparte las filas segun el valor de una clave."""
+    grupos = {}
+    for f in filas:
+        grupos.setdefault(f.get(clave), []).append(f)
+    return grupos
