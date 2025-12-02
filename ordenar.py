@@ -1,3 +1,6 @@
+"""Orden y agrupacion de listas de diccionarios."""
+
+
 def por_clave(filas, clave, inverso=False):
     """Ordena por una clave; las filas que no la tienen van al final."""
     presentes = [f for f in filas if clave in f]
