@@ -1,5 +1,7 @@
 """Orden y agrupacion de listas de diccionarios."""
 
+__all__ = ["agrupa", "por_clave", "por_claves"]
+
 
 def por_clave(filas, clave, inverso=False):
     """Ordena por una clave; las filas que no la tienen van al final."""
