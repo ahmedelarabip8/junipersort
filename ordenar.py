@@ -1,9 +1,12 @@
 """Orden y agrupacion de listas de diccionarios."""
 
+from __future__ import annotations
+
 __all__ = ["agrupa", "por_clave", "por_claves"]
 
 
-def por_clave(filas, clave, inverso=False):
+def por_clave(filas: list, clave: str,
+              inverso: bool = False) -> list:
     """Ordena por una clave; las filas que no la tienen van al final."""
     presentes = [f for f in filas if clave in f]
     ausentes = [f for f in filas if clave not in f]
@@ -11,7 +14,7 @@ def por_clave(filas, clave, inverso=False):
     return ordenadas + ausentes
 
 
-def por_claves(filas, claves):
+def por_claves(filas: list, claves: list) -> list:
     """Ordena por varias claves; la primera es la que mas manda."""
     for c in claves:
         if any(c not in f for f in filas):
@@ -19,7 +22,7 @@ def por_claves(filas, claves):
     return sorted(filas, key=lambda f: tuple(f[c] for c in claves))
 
 
-def agrupa(filas, clave):
+def agrupa(filas: list, clave: str) -> dict:
     """Reparte las filas segun el valor de una clave."""
     grupos = {}
     for f in filas:
