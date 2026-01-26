@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-__all__ = ["agrupa", "por_clave", "por_claves"]
+__all__ = ["agrupa", "extremos", "por_clave", "por_claves"]
 
 
 def por_clave(filas: list, clave: str,
@@ -28,3 +28,10 @@ def agrupa(filas: list, clave: str) -> dict:
     for f in filas:
         grupos.setdefault(f.get(clave), []).append(f)
     return grupos
+
+
+def extremos(filas, clave):
+    """La fila con el valor mas bajo y la del mas alto."""
+    con_valor = [f for f in filas if clave in f]
+    ordenadas = sorted(con_valor, key=lambda f: f[clave])
+    return ordenadas[0], ordenadas[-1]
