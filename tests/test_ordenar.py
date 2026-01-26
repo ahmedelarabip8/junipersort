@@ -1,6 +1,6 @@
 import pytest
 
-from ordenar import agrupa, por_clave, por_claves
+from ordenar import agrupa, extremos, por_clave, por_claves
 
 
 def test_por_clave_ordena():
@@ -39,3 +39,8 @@ def test_agrupa_junta_lo_que_repite():
 
 def test_agrupa_mete_en_none_lo_que_no_la_tiene():
     assert list(agrupa([{"otra": 1}], "t")) == [None]
+
+
+def test_extremos():
+    filas = [{"n": 3}, {"n": 1}, {"n": 2}]
+    assert extremos(filas, "n") == ({"n": 1}, {"n": 3})
