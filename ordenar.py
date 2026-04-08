@@ -32,6 +32,8 @@ def agrupa(filas: list, clave: str) -> dict:
 
 def extremos(filas, clave):
     """La fila con el valor mas bajo y la del mas alto."""
+    if not any(clave in f for f in filas):
+        raise ValueError("ninguna fila tiene la clave %r" % clave)
     con_valor = [f for f in filas if clave in f]
     ordenadas = sorted(con_valor, key=lambda f: f[clave])
     return ordenadas[0], ordenadas[-1]
