@@ -44,3 +44,8 @@ def test_agrupa_mete_en_none_lo_que_no_la_tiene():
 def test_extremos():
     filas = [{"n": 3}, {"n": 1}, {"n": 2}]
     assert extremos(filas, "n") == ({"n": 1}, {"n": 3})
+
+
+def test_extremos_sin_la_clave():
+    with pytest.raises(ValueError):
+        extremos([{"otra": 1}], "n")
