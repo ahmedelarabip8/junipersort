@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-__all__ = ["agrupa", "extremos", "por_clave", "por_claves"]
+__all__ = ["agrupa", "extremos", "por_clave", "por_claves", "saca"]
 
 
 def por_clave(filas: list, clave: str,
@@ -37,3 +37,8 @@ def extremos(filas, clave):
     con_valor = [f for f in filas if clave in f]
     ordenadas = sorted(con_valor, key=lambda f: f[clave])
     return ordenadas[0], ordenadas[-1]
+
+
+def saca(filas, claves):
+    """Deja en cada fila solo las claves pedidas, en ese orden."""
+    return [{c: f[c] for c in claves if c in f} for f in filas]
