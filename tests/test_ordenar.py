@@ -1,6 +1,6 @@
 import pytest
 
-from ordenar import agrupa, extremos, por_clave, por_claves
+from ordenar import agrupa, extremos, por_clave, por_claves, saca
 
 
 def test_por_clave_ordena():
@@ -49,3 +49,11 @@ def test_extremos():
 def test_extremos_sin_la_clave():
     with pytest.raises(ValueError):
         extremos([{"otra": 1}], "n")
+
+
+def test_saca_solo_las_claves_pedidas():
+    assert saca([{"a": 1, "b": 2}], ["b"]) == [{"b": 2}]
+
+
+def test_saca_no_inventa_las_que_faltan():
+    assert saca([{"a": 1}], ["a", "b"]) == [{"a": 1}]
