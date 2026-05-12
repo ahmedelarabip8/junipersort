@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-__all__ = ["agrupa", "extremos", "por_clave", "por_claves", "saca"]
+__all__ = ["agrupa", "extremos", "por_clave", "por_claves", "saca", "unicas"]
 
 
 def por_clave(filas: list, clave: str,
@@ -42,3 +42,14 @@ def extremos(filas, clave):
 def saca(filas, claves):
     """Deja en cada fila solo las claves pedidas, en ese orden."""
     return [{c: f[c] for c in claves if c in f} for f in filas]
+
+
+def unicas(filas, clave):
+    """Se queda con la primera fila de cada valor de la clave."""
+    vistas, salida = set(), []
+    for f in filas:
+        valor = f.get(clave)
+        if valor not in vistas:
+            vistas.add(valor)
+            salida.append(f)
+    return salida
