@@ -1,6 +1,6 @@
 import pytest
 
-from ordenar import agrupa, extremos, por_clave, por_claves, saca
+from ordenar import agrupa, extremos, por_clave, por_claves, saca, unicas
 
 
 def test_por_clave_ordena():
@@ -57,3 +57,13 @@ def test_saca_solo_las_claves_pedidas():
 
 def test_saca_no_inventa_las_que_faltan():
     assert saca([{"a": 1}], ["a", "b"]) == [{"a": 1}]
+
+
+def test_unicas_quita_los_repetidos():
+    filas = [{"n": 1, "d": "a"}, {"n": 1, "d": "b"}, {"n": 2, "d": "c"}]
+    assert unicas(filas, "n") == [{"n": 1, "d": "a"}, {"n": 2, "d": "c"}]
+
+
+def test_unicas_respeta_el_orden_de_llegada():
+    filas = [{"n": 2}, {"n": 1}, {"n": 2}]
+    assert [f["n"] for f in unicas(filas, "n")] == [2, 1]
