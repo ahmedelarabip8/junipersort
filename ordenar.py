@@ -30,7 +30,7 @@ def agrupa(filas: list, clave: str) -> dict:
     return grupos
 
 
-def extremos(filas, clave):
+def extremos(filas: list, clave: str) -> tuple:
     """La fila con el valor mas bajo y la del mas alto."""
     if not any(clave in f for f in filas):
         raise ValueError("ninguna fila tiene la clave %r" % clave)
@@ -39,12 +39,12 @@ def extremos(filas, clave):
     return ordenadas[0], ordenadas[-1]
 
 
-def saca(filas, claves):
+def saca(filas: list, claves: list) -> list:
     """Deja en cada fila solo las claves pedidas, en ese orden."""
     return [{c: f[c] for c in claves if c in f} for f in filas]
 
 
-def unicas(filas, clave):
+def unicas(filas: list, clave: str) -> list:
     """Se queda con la primera fila de cada valor de la clave."""
     vistas, salida = set(), []
     for f in filas:
