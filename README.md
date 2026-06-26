@@ -28,3 +28,11 @@ docs/       notas de diseno
 | `extremos(filas, clave)` | la fila con el valor mas bajo y la del mas alto |
 | `saca(filas, claves)` | las filas con solo las claves pedidas |
 | `unicas(filas, clave)` | la primera fila de cada valor de la clave |
+
+## Medir
+
+El banco de pruebas vive en `bench/` y se lanza como modulo, siempre desde la raiz del repo:
+
+```
+python -m bench.medir
+```
