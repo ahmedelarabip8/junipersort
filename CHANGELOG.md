@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- extremos(): la fila con el valor mas bajo y la del mas alto
+- saca(): las filas con solo las claves pedidas
+- unicas(): la primera fila de cada valor de la clave
+- Los tests corren en GitHub Actions
+
 ## 0.2.0
 
 - agrupa(): las filas repartidas en un diccionario por el valor de una clave
