@@ -1,5 +1,7 @@
 # junipersort
 
+![tests](https://github.com/ahmedelarabip8/junipersort/actions/workflows/tests.yml/badge.svg)
+
 Ordena, agrupa y recorta listas de diccionarios.
 
 ## Uso
